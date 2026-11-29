@@ -8,7 +8,7 @@ export function CtaButton({ size = "lg", short = false }: { size?: "sm" | "lg"; 
       href={site.ctaUrl}
       target="_blank"
       rel="noopener noreferrer"
-      className={`font-display inline-flex items-center justify-center gap-2 rounded-full bg-ink font-bold text-on-ink shadow-[0_8px_24px_var(--shadow)] transition-transform hover:-translate-y-0.5 active:translate-y-0 ${sizing}`}
+      className={`font-display inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-ink font-bold text-on-ink shadow-[0_8px_24px_var(--shadow)] transition-transform hover:-translate-y-0.5 active:translate-y-0 ${sizing}`}
     >
       <svg viewBox="0 0 24 24" width={size === "lg" ? 20 : 16} height={size === "lg" ? 20 : 16} fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
         <rect x="6" y="2" width="12" height="20" rx="3" />
@@ -22,11 +22,11 @@ export function CtaButton({ size = "lg", short = false }: { size?: "sm" | "lg"; 
 /** Button everywhere; on desktop (fine pointer) a QR code too, since a Mac can't open TestFlight. */
 export function CtaWithQr() {
   return (
-    <div className="flex flex-wrap items-center gap-5">
+    <div className="flex flex-wrap items-center gap-3 lg:flex-nowrap">
       <CtaButton />
-      <div className="hidden items-center gap-3 rounded-2xl border border-card-border bg-surface p-2 pr-4 pointer-fine:flex">
-        <Image src="/brand/testflight-qr.png" alt="QR code to join the Yo! Mamma beta on TestFlight" width={72} height={72} className="rounded-lg bg-white" />
-        <p className="max-w-[9rem] text-sm leading-snug text-ink-soft">
+      <div className="hidden shrink-0 items-center gap-2.5 rounded-2xl border border-card-border bg-surface p-1.5 pr-3 pointer-fine:flex">
+        <Image src="/brand/testflight-qr.png" alt="QR code to join the Yo! Mamma beta on TestFlight" width={60} height={60} className="rounded-lg bg-white" />
+        <p className="max-w-[8.5rem] text-xs leading-snug text-ink-soft">
           On a computer? Scan with your iPhone{site.ctaKind === "testflight" ? " to join the beta" : ""}.
         </p>
       </div>
