@@ -175,3 +175,13 @@ h3,
     scroll-behavior: auto;
   }
 }
+
+/* The warm hero glow reads as muddy brown on dark pages; keep it faint there. */
+:root[data-theme="dark"] .dark-soft {
+  opacity: 0.35;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .dark-soft {
+    opacity: 0.35;
+  }
+}

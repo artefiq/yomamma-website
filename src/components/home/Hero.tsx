@@ -178,8 +178,15 @@ function Blobs({ progress }: { progress: MV }) {
   const y2 = useTransform(progress, [0, 1], [0, -80]);
   return (
     <div aria-hidden className="pointer-events-none absolute inset-0">
-      <motion.div style={{ y: y1 }} className="absolute -top-24 -right-24 h-80 w-80 rounded-full bg-mint opacity-70 blur-3xl" />
-      <motion.div style={{ y: y2 }} className="absolute top-1/2 -left-32 h-96 w-96 rounded-full bg-cream opacity-60 blur-3xl" />
+      {/* Soft glows drawn as gradients: a blur filter on a moving layer gets clipped into hard edges. */}
+      <motion.div
+        style={{ y: y1, background: "radial-gradient(closest-side, var(--mint), transparent)" }}
+        className="absolute -top-48 -right-48 h-[36rem] w-[36rem] opacity-80"
+      />
+      <motion.div
+        style={{ y: y2, background: "radial-gradient(closest-side, var(--cream), transparent)" }}
+        className="absolute top-1/3 -left-64 h-[40rem] w-[40rem] opacity-70 dark-soft"
+      />
     </div>
   );
 }
