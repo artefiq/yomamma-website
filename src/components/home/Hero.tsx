@@ -6,7 +6,7 @@ import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } fr
 import { PhoneClip } from "../PhoneClip";
 import { CtaWithQr } from "../CtaButton";
 import { easeOut, pop } from "../motion";
-import { crew, face, type Mood } from "@/content/crew";
+import { bust, crew, type Mood } from "@/content/crew";
 
 // Where each face floats around the phone, and how fast it drifts on scroll.
 const spots = [
@@ -95,7 +95,7 @@ export function Hero() {
           </motion.div>
 
           {crew.map((c, i) => (
-            <FloatingFace key={c.id} index={i} id={c.id} progress={scrollYProgress} mood={speaking.who === i ? speaking.mood : "idle"} />
+            <FloatingFace key={c.id} index={i} id={c.id} room={c.room} progress={scrollYProgress} mood={speaking.who === i ? speaking.mood : "idle"} />
           ))}
 
           <div className="pointer-events-none absolute top-[38%] left-1/2 z-10 w-[118%] -translate-x-1/2" aria-hidden>
@@ -139,7 +139,7 @@ function Words({ text, delay = 0 }: { text: string; delay?: number }) {
 
 type MV = ReturnType<typeof useScroll>["scrollYProgress"];
 
-function FloatingFace({ index, id, mood, progress }: { index: number; id: string; mood: Mood; progress: MV }) {
+function FloatingFace({ index, id, room, mood, progress }: { index: number; id: string; room: string; mood: Mood; progress: MV }) {
   const s = spots[index];
   const y = useTransform(progress, [0, 1], [0, s.depth]);
   return (
@@ -152,14 +152,16 @@ function FloatingFace({ index, id, mood, progress }: { index: number; id: string
         <motion.div
           animate={{ y: [0, -8, 0] }}
           transition={{ duration: 3 + index * 0.4, repeat: Infinity, ease: "easeInOut" }}
-          className="aspect-square overflow-hidden rounded-full border-4 border-white bg-mint shadow-[0_12px_28px_-10px_rgba(1,50,55,0.45)]"
+          className="relative aspect-square overflow-hidden rounded-full border-4 border-white bg-mint shadow-[0_12px_28px_-10px_rgba(1,50,55,0.45)]"
         >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={`/rooms/bg_${room}.svg`} alt="" className="absolute inset-0 h-full w-full scale-110 object-cover object-[50%_58%] blur-[2px]" draggable={false} />
           <AnimatePresence mode="popLayout" initial={false}>
             <motion.img
               key={mood}
-              src={face(id, mood)}
+              src={bust(id, mood)}
               alt=""
-              className="h-full w-full object-cover"
+              className="relative h-full w-full origin-[50%_30%] translate-y-[12%] scale-[1.2] object-cover"
               initial={{ opacity: 0, scale: 0.85 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0 }}

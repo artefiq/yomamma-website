@@ -4,6 +4,7 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { crew, bust, moods, type CrewMember } from "@/content/crew";
 import { Reveal, pop } from "../motion";
+import { Icon } from "../Icon";
 
 export function Crew() {
   return (
@@ -66,7 +67,7 @@ function CrewCard({ member }: { member: CrewMember }) {
         <img
           src={`/rooms/bg_${member.room}.svg`}
           alt=""
-          className="absolute inset-0 h-full w-full object-cover object-[50%_58%]"
+          className="absolute inset-0 h-full w-full scale-110 object-cover object-[50%_58%] blur-[3px]"
           draggable={false}
         />
         <AnimatePresence mode="popLayout" initial={false}>
@@ -87,8 +88,8 @@ function CrewCard({ member }: { member: CrewMember }) {
         </span>
       </div>
       <div className="flex flex-1 flex-col p-5">
-        <p className="font-display text-xl font-black">
-          {member.emoji} {member.name}
+        <p className="font-display flex items-center gap-1.5 text-xl font-black">
+          <Icon name={member.icon} className="h-7 w-7" /> {member.name}
         </p>
         <p className="text-sm font-semibold text-ink-soft">{member.tagline}</p>
         <p className="mt-3 text-sm text-ink-soft">{member.style}</p>

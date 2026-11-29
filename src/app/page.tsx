@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { Hero } from "@/components/home/Hero";
 import { Why } from "@/components/home/Why";
 import { Crew } from "@/components/home/Crew";
@@ -10,6 +9,7 @@ import { PrivacyStrip } from "@/components/home/PrivacyStrip";
 import { Team } from "@/components/home/Team";
 import { CtaWithQr } from "@/components/CtaButton";
 import { Reveal } from "@/components/motion";
+import { CrewAvatar } from "@/components/CrewAvatar";
 
 export default function Home() {
   return (
@@ -26,8 +26,8 @@ export default function Home() {
       <section className="mx-auto max-w-6xl px-4 pb-24 sm:px-6">
         <Reveal className="relative overflow-hidden rounded-[2rem] bg-ink-fixed p-8 text-white sm:p-12">
           <div aria-hidden className="mb-6 flex -space-x-3">
-            {["sunny_happy", "rio_happy", "coachJim_proud", "mira_happy"].map((f) => (
-              <Image key={f} src={`/crew/face_${f}.png`} alt="" width={56} height={56} className="rounded-full border-4 border-[#013237] bg-[#E0FACB]" />
+            {([["sunny", "happy"], ["rio", "happy"], ["coachJim", "proud"], ["mira", "happy"]] as const).map(([id, mood]) => (
+              <CrewAvatar key={id} id={id} mood={mood} className="h-14 w-14 border-4 border-[#013237]" />
             ))}
           </div>
           <h2 className="max-w-3xl text-3xl leading-tight font-black tracking-tight sm:text-5xl">

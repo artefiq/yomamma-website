@@ -4,6 +4,7 @@ import { useRef } from "react";
 import { motion, useInView } from "motion/react";
 import { PhoneClip } from "../PhoneClip";
 import { Reveal, easeOut } from "../motion";
+import { Icon } from "../Icon";
 
 const features = [
   { title: "Plans that adapt", body: "Miss a day and your plan works out the rest, so the finish date still holds.", visual: <AdaptVisual /> },
@@ -86,7 +87,7 @@ function BreakVisual() {
         animate={{ opacity: [1, 1, 0.35, 0.35, 1] }}
         transition={{ duration: 3.4, times: [0, 0.2, 0.3, 0.85, 1], ...loop }}
       >
-        ✨ Study chapter 5
+        <Icon name="weather_stars" className="mr-1 h-3.5 w-3.5 align-[-2px]" />Study chapter 5
       </motion.div>
       <div className="flex gap-1.5">
         {steps.map((s, i) => (
@@ -107,7 +108,7 @@ function BreakVisual() {
 function GoldVisual() {
   return (
     <div className="relative">
-      <span className="grid h-12 w-12 place-items-center rounded-full bg-gold text-xl font-black text-[#8A5F00] ring-4 ring-[#F5C84C]">★</span>
+      <Icon name="rewards_coin" className="h-14 w-14" />
       {[0, 1, 2].map((i) => (
         <motion.span
           key={i}
@@ -123,16 +124,16 @@ function GoldVisual() {
 }
 
 function RoomVisual() {
-  const items = ["🪴", "🛋️", "🐈", "🖼️", "🎃"];
+  const items = ["plant_monstera", "cozy_sofa", "cat_orange_idle", "wall_photoFrames", "halloween_jackOLantern"];
   return (
-    <div className="flex items-end gap-2 text-2xl">
+    <div className="flex items-end gap-1.5">
       {items.map((it, i) => (
         <motion.span
           key={it}
           animate={{ y: [-30, 0, 0, -30], opacity: [0, 1, 1, 0] }}
           transition={{ duration: 3.6, times: [0, 0.15 + i * 0.05, 0.85, 1], delay: i * 0.12, ease: easeOut, ...loop }}
         >
-          {it}
+          <Icon name={it} className="h-10 w-10" />
         </motion.span>
       ))}
     </div>
@@ -143,8 +144,8 @@ function StreakVisual() {
   const cells = Array.from({ length: 21 }, (_, i) => ["#E3EADF", "#C3DDAA", "#8CBF78", "#4F9068", "#013237"][(i * 7 + 3) % 5]);
   return (
     <div className="flex items-center gap-3">
-      <motion.span className="text-3xl" animate={{ scale: [1, 1.18, 1] }} transition={{ duration: 1.2, repeat: Infinity }}>
-        🔥
+      <motion.span className="origin-bottom" animate={{ scale: [1, 1.18, 1] }} transition={{ duration: 1.2, repeat: Infinity }}>
+        <Icon name="rewards_streakFlame" className="h-10 w-10" />
       </motion.span>
       <div className="grid grid-cols-7 gap-[3px]">
         {cells.map((c, i) => (
@@ -165,7 +166,7 @@ function WidgetVisual() {
   return (
     <div className="flex items-center gap-3">
       <div className="rounded-xl bg-[#013237] px-2.5 py-1.5 text-[0.65rem] leading-tight font-bold text-white">
-        🔥 12 · 45 min today
+        <Icon name="rewards_streakFlame" className="h-3.5 w-3.5 align-[-2px]" /> 12 · 45 min today
         <span className="block font-semibold text-white/70">Next: Biology</span>
       </div>
       <svg viewBox="0 0 40 40" width="44" height="44">
@@ -205,7 +206,7 @@ function CoinBurst() {
       {coins.map((c, i) => (
         <motion.span
           key={i}
-          className="absolute -mt-4 -ml-4 grid h-8 w-8 place-items-center rounded-full bg-gold text-sm font-black text-[#8A5F00] shadow-[inset_0_-3px_0_rgba(0,0,0,0.15),0_4px_10px_rgba(217,160,25,0.4)] ring-2 ring-[#F5C84C]"
+          className="absolute -mt-5 -ml-5 h-10 w-10"
           initial={{ x: 0, y: 0, scale: 0, opacity: 0 }}
           animate={inView ? { x: c.x, y: c.y, scale: c.s, opacity: 1, rotate: 360 } : undefined}
           transition={{ type: "spring", stiffness: 90, damping: 11, delay: 0.3 + c.d }}
@@ -213,8 +214,9 @@ function CoinBurst() {
           <motion.span
             animate={inView ? { y: [0, -6, 0] } : undefined}
             transition={{ duration: 2.4 + (i % 4) * 0.3, repeat: Infinity, ease: "easeInOut", delay: 1.2 }}
+            className="block"
           >
-            ★
+            <Icon name="rewards_coin" className="h-10 w-10 drop-shadow-[0_4px_8px_rgba(217,160,25,0.45)]" />
           </motion.span>
         </motion.span>
       ))}

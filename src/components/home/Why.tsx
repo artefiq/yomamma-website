@@ -3,20 +3,21 @@
 import { useEffect, useRef, useState } from "react";
 import { animate, useInView, useReducedMotion } from "motion/react";
 import { Reveal } from "../motion";
+import { Icon } from "../Icon";
 
 const problems = [
   {
-    icon: "🏠",
+    icon: "cozy_bed",
     title: "No one to push you",
     body: "You move out for college: no parents, a new city, and no friends yet. The structure that kept you going is gone.",
   },
   {
-    icon: "🫥",
+    icon: "study_laptop",
     title: "Learning alone became normal",
     body: "A generation learned alone through the pandemic, and many still study that way.",
   },
   {
-    icon: "📱",
+    icon: "tech_handheld",
     title: "Endless distraction",
     body: "Doom-scrolling and games fill the hours meant for work, and the work doesn't get done.",
   },
@@ -51,8 +52,8 @@ export function Why() {
         {problems.map((p, i) => (
           <Reveal key={p.title} delay={i * 0.1}>
             <div className="h-full rounded-[1.75rem] border border-card-border bg-surface p-6">
-              <span aria-hidden className="grid h-12 w-12 place-items-center rounded-2xl bg-mint text-2xl">
-                {p.icon}
+              <span aria-hidden className="grid h-14 w-14 place-items-center rounded-2xl bg-mint">
+                <Icon name={p.icon} className="h-12 w-12" />
               </span>
               <h3 className="mt-4 text-xl font-black">{p.title}</h3>
               <p className="mt-2 leading-relaxed text-ink-soft">{p.body}</p>

@@ -7,6 +7,8 @@ export type TeamMember = {
   blurb: string;
   /** Path in /public. */
   avatar: string;
+  /** App shop room shown behind the portrait (`public/rooms/bg_<room>.svg`). */
+  room: string;
   linkedin?: string;
   github?: string;
 };
@@ -25,18 +27,19 @@ export const site = {
   copyrightYear: 2026,
   /** Leave empty to hide the team section on the home page. Links are optional: icons only show when set. */
   team: [
-    { name: "Aline", role: "Design lead", blurb: "Designer, and managed the design team", avatar: "/team/aline.png" },
-    { name: "Adi", role: "UI/UX designer", blurb: "User interface and experience", avatar: "/team/adi.png" },
-    { name: "Ryan", role: "Art and code", blurb: "Illustrations, graphics and code", avatar: "/team/ryan.png" },
+    { name: "Aline", role: "Design lead", blurb: "Designer, and managed the design team", avatar: "/team/aline.png", room: "artStudio" },
+    { name: "Adi", role: "UI/UX designer", blurb: "User interface and experience", avatar: "/team/adi.png", room: "coffeeShop" },
+    { name: "Ryan", role: "Art and code", blurb: "Illustrations, graphics and code", avatar: "/team/ryan.png", room: "computerLab" },
     {
       name: "Taufiq",
       role: "Sound and code",
       blurb: "Sound engineering and development",
       avatar: "/team/taufiq.png",
+      room: "musicRoom",
       linkedin: "https://www.linkedin.com/in/ataufiqh/",
       github: "https://github.com/artefiq",
     },
-    { name: "Brandon", role: "PM and lead dev", blurb: "Project management and the app", avatar: "/team/brandon.png" },
+    { name: "Brandon", role: "PM and lead dev", blurb: "Project management and the app", avatar: "/team/brandon.png", room: "office" },
   ] as TeamMember[],
   appleEulaUrl: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
 };

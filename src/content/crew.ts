@@ -6,7 +6,8 @@ export type CrewMember = {
   name: string;
   tagline: string;
   style: string;
-  emoji: string;
+  /** App illustration shown next to their name (`public/icons/<icon>.svg`). */
+  icon: string;
   /** Real lines from the character voice script. */
   phoneLine: string;
   winLine: string;
@@ -21,7 +22,7 @@ export const crew: CrewMember[] = [
     name: "Sunny",
     tagline: "The bubbly go-getter",
     style: "Bright and bouncy. Celebrates every small win.",
-    emoji: "☀️",
+    icon: "weather_sun",
     phoneLine: "Wait! Study stuff or side quest?",
     winLine: "You did it! Little victory dance!",
     accent: "#F2994A",
@@ -32,7 +33,7 @@ export const crew: CrewMember[] = [
     name: "Rio",
     tagline: "The cool, chill guy",
     style: "Relaxed and dry. Low-key, never dismissive.",
-    emoji: "☕",
+    icon: "food_coffeeMug",
     phoneLine: "We studying on that, or chilling?",
     winLine: "Made it happen. Now kick back.",
     accent: "#5E6C8A",
@@ -43,7 +44,7 @@ export const crew: CrewMember[] = [
     name: "Coach Jim",
     tagline: "The tough-love coach",
     style: "Crisp and decisive. Calls you recruit.",
-    emoji: "📋",
+    icon: "gear_whistle",
     phoneLine: "Enough scrolling. Give me one question!",
     winLine: "Promise kept. That's how you show up!",
     accent: "#D94C3D",
@@ -54,7 +55,7 @@ export const crew: CrewMember[] = [
     name: "Mira",
     tagline: "The sweet-but-firm mom",
     style: "Warm and firm. Sets a boundary, then helps.",
-    emoji: "🩴",
+    icon: "flipFlop",
     phoneLine: "Love. Your book is right there.",
     winLine: "You finished. I'm proud of you.",
     accent: "#3E9C8F",

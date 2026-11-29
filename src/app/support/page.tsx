@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { CopyEmail } from "@/components/CopyEmail";
 import { Reveal } from "@/components/motion";
+import { CrewAvatar } from "@/components/CrewAvatar";
 import { site } from "@/site.config";
 
 export const metadata: Metadata = {
@@ -59,15 +59,8 @@ export default function SupportPage() {
       <div className="mx-auto max-w-3xl px-4 pt-14 pb-20 sm:px-6 md:pt-20">
         <Reveal className="flex flex-col items-start gap-5">
           <div className="flex -space-x-3" aria-hidden>
-            {["sunny_happy", "rio_idle", "coachJim_proud", "mira_happy"].map((f) => (
-              <Image
-                key={f}
-                src={`/crew/face_${f}.png`}
-                alt=""
-                width={56}
-                height={56}
-                className="rounded-full border-4 border-page bg-mint"
-              />
+            {([["sunny", "happy"], ["rio", "idle"], ["coachJim", "proud"], ["mira", "happy"]] as const).map(([id, mood]) => (
+              <CrewAvatar key={id} id={id} mood={mood} className="h-14 w-14 border-4 border-page" />
             ))}
           </div>
           <h1 className="text-4xl font-black tracking-tight sm:text-5xl">How can we help?</h1>

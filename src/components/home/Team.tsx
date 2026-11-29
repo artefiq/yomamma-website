@@ -32,7 +32,8 @@ function Member({ member: m, index }: { member: TeamMember; index: number }) {
       className="group flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-card-border bg-surface"
     >
       <div className="relative h-44 overflow-hidden bg-wall sm:h-52">
-        <div className="absolute inset-x-0 bottom-0 h-1/5 bg-wood/70" />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={`/rooms/bg_${m.room}.svg`} alt="" className="absolute inset-0 h-full w-full scale-110 object-cover object-[50%_58%] blur-[3px]" draggable={false} />
         <motion.img
           src={m.avatar}
           alt={`Illustrated portrait of ${m.name}`}
