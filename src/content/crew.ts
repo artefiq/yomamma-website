@@ -1,0 +1,59 @@
+export type Mood = "idle" | "happy" | "proud" | "worried" | "unimpressed";
+export const moods: Mood[] = ["idle", "happy", "proud", "worried", "unimpressed"];
+
+export type CrewMember = {
+  id: "sunny" | "rio" | "coachJim" | "mira";
+  name: string;
+  tagline: string;
+  style: string;
+  emoji: string;
+  /** Real lines from the character voice script. */
+  phoneLine: string;
+  winLine: string;
+  accent: string;
+};
+
+export const crew: CrewMember[] = [
+  {
+    id: "sunny",
+    name: "Sunny",
+    tagline: "The bubbly go-getter",
+    style: "Bright and bouncy. Celebrates every small win.",
+    emoji: "☀️",
+    phoneLine: "Wait! Study stuff or side quest?",
+    winLine: "You did it! Little victory dance!",
+    accent: "#F2994A",
+  },
+  {
+    id: "rio",
+    name: "Rio",
+    tagline: "The cool, chill guy",
+    style: "Relaxed and dry. Low-key, never dismissive.",
+    emoji: "☕",
+    phoneLine: "We studying on that, or chilling?",
+    winLine: "You handled that. Respect.",
+    accent: "#5E6C8A",
+  },
+  {
+    id: "coachJim",
+    name: "Coach Jim",
+    tagline: "The tough-love coach",
+    style: "Crisp and decisive. Calls you recruit.",
+    emoji: "📋",
+    phoneLine: "Enough scrolling. Give me one question!",
+    winLine: "Promise kept. That's how you show up!",
+    accent: "#D94C3D",
+  },
+  {
+    id: "mira",
+    name: "Mira",
+    tagline: "The sweet-but-firm mom",
+    style: "Warm and firm. Sets a boundary, then helps.",
+    emoji: "🩴",
+    phoneLine: "Love. Your book is right there.",
+    winLine: "There. You did it, sweetheart.",
+    accent: "#3E9C8F",
+  },
+];
+
+export const face = (id: string, mood: Mood) => `/crew/face_${id}_${mood}.png`;

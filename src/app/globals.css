@@ -1,0 +1,177 @@
+@import "tailwindcss";
+
+/* Colours from the app's Theme.swift: a deep teal ink on soft greens and creams.
+   Each has a light and a dark value. data-theme on <html> forces one; without it the system decides. */
+
+:root {
+  --ink: #013237;
+  --ink-soft: rgba(1, 50, 55, 0.72);
+  --page: #eff6e8;
+  --glow: #c9e6b4;
+  --mint: #e0facb;
+  --track: #dfe6da;
+  --surface: #ffffff;
+  --card-border: #bfcbcd;
+  --cream: #fce7cb;
+  --cream-card: #fff1da;
+  --wood: #e6c89b;
+  --wall: #c6d8b4;
+  --on-ink: #ffffff;
+  --good: #2a7a3b;
+  --gold: #d9a019;
+  --ember: #e05532;
+  --ink-fixed: #013237;
+  --shadow: rgba(1, 50, 55, 0.12);
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --ink: #e6f2e0;
+  --ink-soft: rgba(230, 242, 224, 0.72);
+  --page: #0f1f1d;
+  --glow: #1e3b31;
+  --mint: #24443a;
+  --track: #22332f;
+  --surface: #172a27;
+  --card-border: #34463f;
+  --cream: #3b3024;
+  --cream-card: #3d4a42;
+  --wood: #5c4a33;
+  --wall: #2a3c33;
+  --on-ink: #04262a;
+  --good: #7fd08a;
+  --shadow: rgba(0, 0, 0, 0.35);
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ink: #e6f2e0;
+    --ink-soft: rgba(230, 242, 224, 0.72);
+    --page: #0f1f1d;
+    --glow: #1e3b31;
+    --mint: #24443a;
+    --track: #22332f;
+    --surface: #172a27;
+    --card-border: #34463f;
+    --cream: #3b3024;
+    --cream-card: #3d4a42;
+    --wood: #5c4a33;
+    --wall: #2a3c33;
+    --on-ink: #04262a;
+    --good: #7fd08a;
+    --shadow: rgba(0, 0, 0, 0.35);
+    color-scheme: dark;
+  }
+}
+
+@theme inline {
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-page: var(--page);
+  --color-glow: var(--glow);
+  --color-mint: var(--mint);
+  --color-track: var(--track);
+  --color-surface: var(--surface);
+  --color-card-border: var(--card-border);
+  --color-cream: var(--cream);
+  --color-cream-card: var(--cream-card);
+  --color-wood: var(--wood);
+  --color-wall: var(--wall);
+  --color-on-ink: var(--on-ink);
+  --color-good: var(--good);
+  --color-gold: var(--gold);
+  --color-ember: var(--ember);
+  --color-ink-fixed: var(--ink-fixed);
+  --font-rounded: ui-rounded, "SF Pro Rounded", var(--font-nunito), system-ui, sans-serif;
+  --font-text: -apple-system, BlinkMacSystemFont, "SF Pro Text", var(--font-nunito), system-ui, sans-serif;
+}
+
+html {
+  background: var(--page);
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--page);
+  color: var(--ink);
+  font-family: var(--font-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-rounded);
+}
+
+/* The bright green that glows from the top of a page, as in the app. */
+.page-glow {
+  background: radial-gradient(120% 60% at 50% -10%, var(--glow) 0%, transparent 60%), var(--page);
+}
+
+/* The secret character: his art, filled with ink. */
+.silhouette {
+  background: var(--ink-fixed);
+  -webkit-mask: url("/crew/secret.svg") center bottom / contain no-repeat;
+  mask: url("/crew/secret.svg") center bottom / contain no-repeat;
+}
+:root[data-theme="dark"] .silhouette {
+  background: #3f8a5c;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .silhouette {
+    background: #3f8a5c;
+  }
+}
+
+/* Legal text */
+.prose-legal h2 {
+  font-size: 1.375rem;
+  font-weight: 800;
+  margin-top: 2.5rem;
+  margin-bottom: 0.75rem;
+}
+.prose-legal h3 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+.prose-legal p,
+.prose-legal li {
+  color: var(--ink-soft);
+  line-height: 1.7;
+}
+.prose-legal p + p {
+  margin-top: 0.75rem;
+}
+.prose-legal ul {
+  list-style: disc;
+  padding-left: 1.25rem;
+  margin: 0.75rem 0;
+}
+.prose-legal li + li {
+  margin-top: 0.4rem;
+}
+.prose-legal strong {
+  color: var(--ink);
+}
+.prose-legal a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
