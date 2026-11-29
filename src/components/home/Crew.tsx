@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { crew, face, moods, type CrewMember } from "@/content/crew";
+import { crew, bust, moods, type CrewMember } from "@/content/crew";
 import { Reveal, pop } from "../motion";
 
 export function Crew() {
@@ -62,13 +62,19 @@ function CrewCard({ member }: { member: CrewMember }) {
       className="group flex h-full w-full flex-col overflow-hidden rounded-[1.75rem] border border-card-border bg-surface text-left shadow-[0_10px_30px_-18px_var(--shadow)] transition-transform hover:-translate-y-1"
     >
       <div className="relative aspect-square w-full overflow-hidden bg-wall">
-        <div className="absolute inset-x-0 bottom-0 h-1/4 bg-wood/70" />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={`/rooms/bg_${member.room}.svg`}
+          alt=""
+          className="absolute inset-0 h-full w-full object-cover object-[50%_58%]"
+          draggable={false}
+        />
         <AnimatePresence mode="popLayout" initial={false}>
           <motion.img
             key={mood}
-            src={face(member.id, mood)}
+            src={bust(member.id, mood)}
             alt=""
-            className="relative h-full w-full object-contain p-3"
+            className="absolute inset-x-0 bottom-0 mx-auto h-[78%] w-[78%] origin-bottom object-contain object-bottom"
             initial={{ scale: 0.8, opacity: 0, rotate: -4 }}
             animate={{ scale: 1, opacity: 1, rotate: 0 }}
             exit={{ opacity: 0, scale: 1.05 }}

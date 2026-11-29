@@ -11,6 +11,8 @@ export type CrewMember = {
   phoneLine: string;
   winLine: string;
   accent: string;
+  /** The app shop room shown behind them on the crew card (`public/rooms/bg_<room>.svg`). */
+  room: string;
 };
 
 export const crew: CrewMember[] = [
@@ -23,6 +25,7 @@ export const crew: CrewMember[] = [
     phoneLine: "Wait! Study stuff or side quest?",
     winLine: "You did it! Little victory dance!",
     accent: "#F2994A",
+    room: "room",
   },
   {
     id: "rio",
@@ -33,6 +36,7 @@ export const crew: CrewMember[] = [
     phoneLine: "We studying on that, or chilling?",
     winLine: "Made it happen. Now kick back.",
     accent: "#5E6C8A",
+    room: "coffeeShop",
   },
   {
     id: "coachJim",
@@ -43,6 +47,7 @@ export const crew: CrewMember[] = [
     phoneLine: "Enough scrolling. Give me one question!",
     winLine: "Promise kept. That's how you show up!",
     accent: "#D94C3D",
+    room: "sportsField",
   },
   {
     id: "mira",
@@ -53,7 +58,10 @@ export const crew: CrewMember[] = [
     phoneLine: "Love. Your book is right there.",
     winLine: "You finished. I'm proud of you.",
     accent: "#3E9C8F",
+    room: "kitchen",
   },
 ];
 
 export const face = (id: string, mood: Mood) => `/crew/face_${id}_${mood}.png`;
+/** Transparent head-and-shoulders render (720px) for the crew cards. */
+export const bust = (id: string, mood: Mood) => `/crew/bust_${id}_${mood}.png`;
