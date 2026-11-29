@@ -2,7 +2,10 @@
 // See TODO.md for the values still to confirm.
 
 export type TeamMember = {
+  /** What the team calls them; the card heading. */
   name: string;
+  /** Shown under the heading, in the footer, and in page metadata. */
+  fullName: string;
   role: string;
   blurb: string;
   /** Path in /public. */
@@ -27,11 +30,37 @@ export const site = {
   copyrightYear: 2026,
   /** Leave empty to hide the team section on the home page. Links are optional: icons only show when set. */
   team: [
-    { name: "Aline", role: "Design lead", blurb: "Designer, and managed the design team", avatar: "/team/aline.png", room: "artStudio" },
-    { name: "Adi", role: "UI/UX designer", blurb: "User interface and experience", avatar: "/team/adi.png", room: "coffeeShop" },
-    { name: "Ryan", role: "Art and code", blurb: "Illustrations, graphics and code", avatar: "/team/ryan.png", room: "computerLab" },
+    {
+      name: "Aline",
+      fullName: "Agatha Paskaline",
+      role: "Design lead",
+      blurb: "Designer, and managed the design team",
+      avatar: "/team/aline.png",
+      room: "artStudio",
+      linkedin: "https://www.linkedin.com/in/agatha-paskaline/",
+    },
+    {
+      name: "Adi",
+      fullName: "Adi Artha Wibawa",
+      role: "UI/UX designer",
+      blurb: "User interface and experience",
+      avatar: "/team/adi.png",
+      room: "coffeeShop",
+      linkedin: "https://www.linkedin.com/in/adi-artha-wibawa/",
+    },
+    {
+      name: "Ryan",
+      fullName: "Ida Bagus Putu Ryan Paramasatya Putra",
+      role: "Art and code",
+      blurb: "Illustrations, graphics and code",
+      avatar: "/team/ryan.png",
+      room: "computerLab",
+      linkedin: "https://www.linkedin.com/in/ida-bagus-putu-ryan-paramasatya-putra-414913250/",
+      github: "https://github.com/GustuRyan",
+    },
     {
       name: "Taufiq",
+      fullName: "Ahmad Taufiq Hidayat",
       role: "Sound and code",
       blurb: "Sound engineering and development",
       avatar: "/team/taufiq.png",
@@ -39,7 +68,16 @@ export const site = {
       linkedin: "https://www.linkedin.com/in/ataufiqh/",
       github: "https://github.com/artefiq",
     },
-    { name: "Brandon", role: "PM and lead dev", blurb: "Project management and the app", avatar: "/team/brandon.png", room: "office" },
+    {
+      name: "Brandon",
+      fullName: "Brandon M. Jones",
+      role: "PM and lead dev",
+      blurb: "Project management and the app",
+      avatar: "/team/brandon.png",
+      room: "office",
+      linkedin: "https://www.linkedin.com/in/letsgobjones/",
+      github: "https://github.com/letsgobjones",
+    },
   ] as TeamMember[],
   appleEulaUrl: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
 };

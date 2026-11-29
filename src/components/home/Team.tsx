@@ -48,7 +48,8 @@ function Member({ member: m, index }: { member: TeamMember; index: number }) {
       </div>
       <div className="flex flex-1 flex-col p-4">
         <p className="font-display text-xl font-black">{m.name}</p>
-        <p className="font-display text-sm font-bold text-ember">{m.role}</p>
+        <p className="text-xs font-semibold text-ink-soft">{m.fullName}</p>
+        <p className="font-display mt-1 text-sm font-bold text-ember">{m.role}</p>
         <p className="mt-1.5 text-sm text-ink-soft">{m.blurb}</p>
         {(m.linkedin || m.github) && (
           <div className="mt-auto flex gap-2 pt-4">

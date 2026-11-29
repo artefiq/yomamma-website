@@ -23,6 +23,23 @@ export function Footer() {
           <a href={`mailto:${site.email}`} className="font-semibold break-all hover:underline">{site.email}</a>
         </nav>
       </div>
+      {site.team.length > 0 && (
+        <div className="mx-auto max-w-6xl px-4 pb-4 text-sm text-ink-soft sm:px-6">
+          <span className="font-semibold text-ink">Built by </span>
+          {site.team.map((m, i) => (
+            <span key={m.name}>
+              {m.linkedin || m.github ? (
+                <a href={m.linkedin ?? m.github} target="_blank" rel="noopener noreferrer" className="hover:text-ink hover:underline">
+                  {m.fullName}
+                </a>
+              ) : (
+                m.fullName
+              )}
+              {i < site.team.length - 2 ? ", " : i === site.team.length - 2 ? " and " : "."}
+            </span>
+          ))}
+        </div>
+      )}
       <div className="mx-auto max-w-6xl px-4 pb-8 text-xs text-ink-soft sm:px-6">
         © {site.copyrightYear} {site.publisher}. Apple, iPhone and TestFlight are trademarks of Apple Inc.
       </div>

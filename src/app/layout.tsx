@@ -25,6 +25,8 @@ export const metadata: Metadata = {
     siteName: "Yo! Mamma",
   },
   twitter: { card: "summary_large_image" },
+  authors: site.team.map((m) => ({ name: m.fullName, url: m.linkedin ?? m.github })),
+  creator: "The Yo! Mamma team",
 };
 
 export const viewport: Viewport = {
