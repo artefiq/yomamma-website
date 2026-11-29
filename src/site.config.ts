@@ -1,7 +1,15 @@
 // Everything that changes when a detail changes lives here.
 // See TODO.md for the values still to confirm.
 
-export type TeamMember = { name: string; role: string };
+export type TeamMember = {
+  name: string;
+  role: string;
+  blurb: string;
+  /** Path in /public. */
+  avatar: string;
+  linkedin?: string;
+  github?: string;
+};
 
 export const site = {
   appName: "Yo! Mamma",
@@ -15,8 +23,21 @@ export const site = {
   ctaKind: "testflight" as "testflight" | "appstore",
   privacyEffectiveDate: "29 November 2026",
   copyrightYear: 2026,
-  /** Leave empty to hide the team section on the home page. */
-  team: [] as TeamMember[],
+  /** Leave empty to hide the team section on the home page. Links are optional: icons only show when set. */
+  team: [
+    { name: "Aline", role: "Design lead", blurb: "Designer, and managed the design team", avatar: "/team/aline.png" },
+    { name: "Adi", role: "UI/UX designer", blurb: "User interface and experience", avatar: "/team/adi.png" },
+    { name: "Ryan", role: "Art and code", blurb: "Illustrations, graphics and code", avatar: "/team/ryan.png" },
+    {
+      name: "Taufiq",
+      role: "Sound and code",
+      blurb: "Sound engineering and development",
+      avatar: "/team/taufiq.png",
+      linkedin: "https://www.linkedin.com/in/ataufiqh/",
+      github: "https://github.com/artefiq",
+    },
+    { name: "Brandon", role: "PM and lead dev", blurb: "Project management and the app", avatar: "/team/brandon.png" },
+  ] as TeamMember[],
   appleEulaUrl: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
 };
 

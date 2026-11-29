@@ -10,6 +10,9 @@ export type CrewMember = {
   /** Real lines from the character voice script. */
   phoneLine: string;
   winLine: string;
+  /** Finishing lines for the talking styles: kind (Gentle) and cheeky (Tough love). */
+  kind: string;
+  cheeky: string;
   accent: string;
 };
 
@@ -22,6 +25,8 @@ export const crew: CrewMember[] = [
     emoji: "☀️",
     phoneLine: "Wait! Study stuff or side quest?",
     winLine: "You did it! Little victory dance!",
+    kind: "Yes! That's my brilliant study buddy!",
+    cheeky: "What, like finishing was hard?",
     accent: "#F2994A",
   },
   {
@@ -31,7 +36,9 @@ export const crew: CrewMember[] = [
     style: "Relaxed and dry. Low-key, never dismissive.",
     emoji: "☕",
     phoneLine: "We studying on that, or chilling?",
-    winLine: "You handled that. Respect.",
+    winLine: "Made it happen. Now kick back.",
+    kind: "You handled that. Respect.",
+    cheeky: "All that buildup. Still handled it.",
     accent: "#5E6C8A",
   },
   {
@@ -42,6 +49,8 @@ export const crew: CrewMember[] = [
     emoji: "📋",
     phoneLine: "Enough scrolling. Give me one question!",
     winLine: "Promise kept. That's how you show up!",
+    kind: "Now THAT'S what I'm talking about!",
+    cheeky: "All that drama. Task still got handled!",
     accent: "#D94C3D",
   },
   {
@@ -51,7 +60,9 @@ export const crew: CrewMember[] = [
     style: "Warm and firm. Sets a boundary, then helps.",
     emoji: "🩴",
     phoneLine: "Love. Your book is right there.",
-    winLine: "There. You did it, sweetheart.",
+    winLine: "You finished. I'm proud of you.",
+    kind: "There. You did it, sweetheart.",
+    cheeky: "Oh. So the book does open.",
     accent: "#3E9C8F",
   },
 ];
