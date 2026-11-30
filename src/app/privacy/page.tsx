@@ -183,8 +183,8 @@ export default function PrivacyPage() {
 
           <h2 id="children">Children</h2>
           <p>
-            Yo! Mamma is intended for people aged 13 and over. The app does not collect personal information from anyone,
-            including children. If you believe a child has sent us personal information, for example by email, contact us and
+            Yo! Mamma is rated 9+ on the App Store in most countries and regions (12+ in Korea and Vietnam, A10 in Brazil).
+            The app does not collect personal information from anyone, including children. If you believe a child has sent us personal information, for example by email, contact us and
             we will delete it.
           </p>
 

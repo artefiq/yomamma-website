@@ -8,4 +8,4 @@ Things deliberately left for later. Most values live in `src/site.config.ts`.
 - [ ] **Custom domain**: point it at the Vercel project (now at https://yomamma-website.vercel.app), set `url` in `src/site.config.ts`, then update the Privacy Policy, Support and Marketing URLs in App Store Connect.
 - [ ] **Animated logo**: rebuild the app icon in layers (green square and rings, Rio's face, the "Yo!" bubble from `launch_logo.svg`) so the bubble pops and Rio blinks.
 - [ ] **If accounts ever ship**: add a custom Terms of Use page (account rules, closing accounts, anything users create), rewrite the privacy policy, and add in-app account deletion (App Store requirement).
-- [ ] **Age rating**: currently 13+ because of Coach Jim's four mildly profane lines (`JIN-CP02`, `JIN-CP05`, `JIN-CC07`, `JIN-SB01`). If those change, redo the age rating questionnaire and the "Children" section of the privacy policy.
+- [ ] **Age rating**: now 9+ in most regions (12+ Korea and Vietnam, A10 Brazil). If content changes (e.g. Coach Jim's lines `JIN-CP02`, `JIN-CP05`, `JIN-CC07`, `JIN-SB01`), redo the age rating questionnaire and the "Children" section of the privacy policy.
