@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 const faqs: { q: string; a: React.ReactNode }[] = [
   {
     q: "Why does Yo! Mamma need the camera?",
-    a: "During a focus session (and in Crew Lab) your buddy uses the front camera to follow your eyes and notice when you're looking at your phone. Nothing is recorded, saved or sent anywhere. The camera turns off when the session ends.",
+    a: "During a focus session your buddy uses the front camera to follow your eyes and notice when you're looking at your phone. Nothing is recorded, saved or sent anywhere. The camera turns off when the session ends.",
   },
   {
     q: "Eye tracking isn't working on my iPhone.",

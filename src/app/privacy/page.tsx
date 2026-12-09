@@ -101,7 +101,7 @@ export default function PrivacyPage() {
           <h2 id="camera">Camera and face data</h2>
           <p>
             The app uses the front camera, including the TrueDepth camera and Apple&apos;s ARKit face tracking on iPhones with
-            Face ID, <strong>only while a focus session is running and in the Crew Lab testing screen</strong>. It uses this to:
+            Face ID, <strong>only while a focus session is running</strong>. It uses this to:
           </p>
           <ul>
             <li>work out where your eyes are looking, so your buddy can follow your gaze;</li>
@@ -111,8 +111,8 @@ export default function PrivacyPage() {
           <p>
             Face and camera data is processed in real time, in memory, on your device. <strong>No images, video, face
             geometry or face measurements are recorded, saved, or sent off your device</strong>, and they are not shared with
-            us or anyone else. Only the result is kept with your session, such as the percentage of time your eyes were on
-            your work. Face data is never used for advertising, to identify you, or for any purpose other than the focus
+            us or anyone else. The only thing kept with your session is a count of how many times your buddy reminded
+            you. The percentage of time your eyes were on your work is shown during the session and is not saved. Face data is never used for advertising, to identify you, or for any purpose other than the focus
             features above. The camera stops when the session ends. You can refuse or withdraw camera access at any time in
             your iPhone&apos;s Settings; the rest of the app keeps working.
           </p>

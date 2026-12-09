@@ -26,7 +26,7 @@ export const site = {
   /** Swap for the App Store link at launch (and set `ctaKind` to "appstore"). */
   ctaUrl: "https://testflight.apple.com/join/86RGbYaa",
   ctaKind: "testflight" as "testflight" | "appstore",
-  privacyEffectiveDate: "30 November 2026",
+  privacyEffectiveDate: "10 December 2026",
   copyrightYear: 2026,
   /** Leave empty to hide the team section on the home page. Links are optional: icons only show when set. */
   team: [
