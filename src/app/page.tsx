@@ -34,8 +34,8 @@ export default function Home() {
             Everyone needs someone in their corner.
             <span className="block text-gold">Yo! Mamma makes sure you always have one.</span>
           </h2>
-          <p className="mt-4 text-white/70">Yo! Mamma is in beta on TestFlight right now. Come try it on your iPhone.</p>
-          <div className="mt-8 [&_a]:bg-white [&_a]:text-[#013237]">
+          <p className="mt-4 text-white/70">Yo! Mamma is on the App Store now.</p>
+          <div className="mt-8">
             <CtaWithQr />
           </div>
         </Reveal>

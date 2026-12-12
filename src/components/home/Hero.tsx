@@ -71,7 +71,7 @@ export function Hero() {
             transition={{ duration: 0.6, ease: easeOut, delay: 0.8 }}
             className="mt-6 max-w-xl text-lg leading-relaxed text-ink-soft sm:text-xl"
           >
-            Yo! Mamma is a study companion for iPhone. Your buddy sits with you while you focus, watches your eyes through the
+            Yo! Mamma is a study companion for iPhone and iPad. Your buddy sits with you while you focus, watches your eyes through the
             front camera, calls you out when you drift to your phone, and cheers when you finish.
           </motion.p>
 

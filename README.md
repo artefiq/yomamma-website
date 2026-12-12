@@ -15,7 +15,7 @@ npm run dev
 
 ## Where things are
 
-- `src/site.config.ts`: publisher name, contact email, TestFlight/App Store link, site URL, team list.
+- `src/site.config.ts`: publisher name, contact email, App Store link, site URL, team list.
 - `src/app/privacy/page.tsx`: the privacy policy. Keep it in step with what the app actually does.
 - `src/components/home/`: the home page sections.
 - `public/clips/`: short screen recordings, each as HEVC `.mp4`, VP9 `.webm` and a `.jpg` poster. They load only when scrolled near, and not at all on Data Saver.
