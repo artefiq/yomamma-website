@@ -23,10 +23,10 @@ export const site = {
   email: "yomamma.app@gmail.com",
   /** Public URL of this site, used for social previews. Change when the custom domain is live. */
   url: "https://yomamma-website.vercel.app",
-  /** Swap for the App Store link at launch (and set `ctaKind` to "appstore"). */
-  ctaUrl: "https://testflight.apple.com/join/86RGbYaa",
-  ctaKind: "testflight" as "testflight" | "appstore",
-  privacyEffectiveDate: "10 December 2026",
+  /** Where the download button goes. `ctaKind` "testflight" swaps the badge for a TestFlight button. */
+  ctaUrl: "https://apps.apple.com/app/id6835297967",
+  ctaKind: "appstore" as "testflight" | "appstore",
+  privacyEffectiveDate: "12 December 2026",
   copyrightYear: 2026,
   /** Leave empty to hide the team section on the home page. Links are optional: icons only show when set. */
   team: [

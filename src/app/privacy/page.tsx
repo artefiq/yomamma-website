@@ -11,13 +11,13 @@ const toc = [
   ["summary", "The short version"],
   ["who", "Who we are"],
   ["collect", "What we collect"],
-  ["device", "Data stored on your iPhone"],
+  ["device", "Data stored on your device"],
   ["camera", "Camera and face data"],
   ["motion", "Motion sensors"],
   ["speech", "Microphone and speech recognition"],
   ["ai", "Apple Intelligence"],
   ["notifications", "Notifications and widgets"],
-  ["testflight", "TestFlight beta"],
+  ["crash", "Crash reports and beta testing"],
   ["website", "This website"],
   ["sharing", "Sharing, selling and tracking"],
   ["children", "Children"],
@@ -44,7 +44,7 @@ export default function PrivacyPage() {
           <ul className="mt-4 space-y-2.5">
             {[
               "Yo! Mamma has no accounts. You never sign up or log in.",
-              "Everything you put in the app (plans, tasks, progress, gold, your room) is stored on your iPhone, not on our servers. We don't run any servers for the app.",
+              "Everything you put in the app (plans, tasks, progress, gold, your room) is stored on your device, not on our servers. We don't run any servers for the app.",
               "The front camera follows your eyes during focus sessions. Face data is processed in memory, on your phone, and is never recorded, saved or sent.",
               "No ads, no analytics, no tracking. We don't sell or share your data, because we never receive it.",
             ].map((t) => (
@@ -81,10 +81,10 @@ export default function PrivacyPage() {
           <p>
             <strong>Nothing that reaches us.</strong> The app has no accounts, no sign-in, no analytics or advertising SDKs, and
             no servers of ours that it talks to. The app&apos;s features run on your device. The only information we ever
-            receive is what you choose to send us, for example by emailing us or by sending TestFlight feedback (see below).
+            receive is what you choose to send us, for example by emailing us (see below).
           </p>
 
-          <h2 id="device">Data stored on your iPhone</h2>
+          <h2 id="device">Data stored on your device</h2>
           <p>To work, the app keeps the following on your device only:</p>
           <ul>
             <li>your name or nickname, if you enter one, and the study buddy you chose;</li>
@@ -94,14 +94,14 @@ export default function PrivacyPage() {
           </ul>
           <p>
             This data is shared between the app and its Home Screen and Lock Screen widgets through a storage area on your
-            device that only Yo! Mamma can read. It is included in your iPhone&apos;s own backups, which Apple handles under
+            device that only Yo! Mamma can read. It is included in your device&apos;s own backups, which Apple handles under
             your backup settings. We cannot see it. Deleting the app deletes it.
           </p>
 
           <h2 id="camera">Camera and face data</h2>
           <p>
-            The app uses the front camera, including the TrueDepth camera and Apple&apos;s ARKit face tracking on iPhones with
-            Face ID, <strong>only while a focus session is running</strong>. It uses this to:
+            The app uses the front camera, including the TrueDepth camera and Apple&apos;s ARKit face tracking on iPhones and
+            iPads with Face ID, <strong>only while a focus session is running</strong>. It uses this to:
           </p>
           <ul>
             <li>work out where your eyes are looking, so your buddy can follow your gaze;</li>
@@ -114,13 +114,13 @@ export default function PrivacyPage() {
             us or anyone else. The only thing kept with your session is a count of how many times your buddy reminded
             you. The percentage of time your eyes were on your work is shown during the session and is not saved. Face data is never used for advertising, to identify you, or for any purpose other than the focus
             features above. The camera stops when the session ends. You can refuse or withdraw camera access at any time in
-            your iPhone&apos;s Settings; the rest of the app keeps working.
+            your device&apos;s Settings; the rest of the app keeps working.
           </p>
 
           <h2 id="motion">Motion sensors</h2>
           <p>
-            If pick-up detection is on, the app reads your iPhone&apos;s motion sensors during a session to notice when the
-            phone is lifted or tilted. The readings are used on the spot and are not stored or sent. You can turn this off in
+            If pick-up detection is on, the app reads your device&apos;s motion sensors during a session to notice when the
+            device is lifted or tilted. The readings are used on the spot and are not stored or sent. You can turn this off in
             the app&apos;s Settings.
           </p>
 
@@ -128,7 +128,7 @@ export default function PrivacyPage() {
           <p>
             You can say what you want to work on instead of typing it. The microphone is used only while the microphone button
             is on, and audio is not saved. Your words are turned into text using Apple&apos;s speech recognition. When your
-            iPhone supports it, this happens entirely on your device. On devices that don&apos;t, the audio is sent to Apple to
+            device supports it, this happens entirely on your device. On devices that don&apos;t, the audio is sent to Apple to
             be transcribed, and Apple handles it under{" "}
             <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener noreferrer">
               Apple&apos;s Privacy Policy
@@ -146,21 +146,17 @@ export default function PrivacyPage() {
           <h2 id="notifications">Notifications and widgets</h2>
           <p>
             Check-in reminders and break alerts are scheduled on your device as local notifications. We do not run a push
-            notification server and do not receive any device identifier. You can turn notifications off in your iPhone&apos;s
+            notification server and do not receive any device identifier. You can turn notifications off in your device&apos;s
             Settings. Widgets read the same on-device data as the app.
           </p>
 
-          <h2 id="testflight">TestFlight beta</h2>
+          <h2 id="crash">Crash reports and beta testing</h2>
           <p>
-            If you test the app through Apple&apos;s TestFlight, Apple may share with us the information TestFlight collects,
-            such as crash reports, the device model and iOS version, and any feedback or screenshots you choose to send, along
-            with the name and email address you used for TestFlight. We use this only to fix problems and improve the app. See{" "}
-            <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener noreferrer">
-              Apple&apos;s Privacy Policy
-            </a>{" "}
-            and TestFlight&apos;s terms for how Apple handles it. App Store users may also choose, in their iPhone&apos;s
-            settings, to share crash and usage data with app developers through Apple; that data is anonymous and comes to us
-            only through Apple.
+            You may choose, in your device&apos;s settings, to share crash and usage data with app developers through Apple.
+            That data is anonymous and comes to us only through Apple. Before launch, the app was tested through Apple&apos;s
+            TestFlight; if you took part, Apple may have shared with us crash reports, your device model and iOS version, any
+            feedback you sent, and the name and email address you used for TestFlight. We used this only to fix problems and
+            improve the app, and you can ask us to delete it (see “Your choices”).
           </p>
 
           <h2 id="website">This website</h2>
@@ -193,7 +189,7 @@ export default function PrivacyPage() {
             <li>You can deny or withdraw camera, microphone, speech recognition and notification permissions in Settings at any time.</li>
             <li>You can switch off pick-up detection and other features in the app&apos;s Settings.</li>
             <li>Deleting the app permanently deletes all of its data from your device.</li>
-            <li>To ask about, or have us delete, anything you have sent us by email or TestFlight, email {mail}.</li>
+            <li>To ask about, or have us delete, anything you have sent us by email or through the TestFlight beta, email {mail}.</li>
           </ul>
 
           <h2 id="changes">Changes to this policy</h2>

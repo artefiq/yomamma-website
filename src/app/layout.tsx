@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     template: "%s · Yo! Mamma",
   },
   description:
-    "Pick a study buddy, plan your day, and focus. They watch your eyes through the front camera, warn you when you look at your phone, and cheer when you finish. All on your iPhone.",
+    "Pick a study buddy, plan your day, and focus. They watch your eyes through the front camera, warn you when you look at your phone, and cheer when you finish. Free for iPhone and iPad.",
   openGraph: {
     title: "Yo! Mamma",
     description: "Pick your study buddy. They'll catch you on your phone.",

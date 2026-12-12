@@ -7,7 +7,7 @@ import { site } from "@/site.config";
 
 export const metadata: Metadata = {
   title: "Support",
-  description: "Get help with Yo! Mamma, the study buddy app for iPhone. Email the team or read the common questions.",
+  description: "Get help with Yo! Mamma, the study buddy app for iPhone and iPad. Email the team or read the common questions.",
 };
 
 const faqs: { q: string; a: React.ReactNode }[] = [
@@ -16,8 +16,12 @@ const faqs: { q: string; a: React.ReactNode }[] = [
     a: "During a focus session your buddy uses the front camera to follow your eyes and notice when you're looking at your phone. Nothing is recorded, saved or sent anywhere. The camera turns off when the session ends.",
   },
   {
-    q: "Eye tracking isn't working on my iPhone.",
-    a: "Eye tracking needs an iPhone with Face ID (the TrueDepth camera). Check that Yo! Mamma is allowed to use the camera in Settings › Privacy & Security › Camera, keep your face within view of the front camera, and make sure the room isn't too dark. Everything else in the app works without it.",
+    q: "Which devices does it work on?",
+    a: "Yo! Mamma is free on the App Store for iPhone and iPad, and requires iOS 27 or later.",
+  },
+  {
+    q: "Eye tracking isn't working on my device.",
+    a: "Eye tracking needs an iPhone or iPad with Face ID (the TrueDepth camera). Check that Yo! Mamma is allowed to use the camera in Settings › Privacy & Security › Camera, keep your face within view of the front camera, and make sure the room isn't too dark. Everything else in the app works without it.",
   },
   {
     q: "My buddy keeps yelling “Put the phone down”.",
@@ -29,11 +33,11 @@ const faqs: { q: string; a: React.ReactNode }[] = [
   },
   {
     q: "Do I need an account?",
-    a: "No. There's no sign-up and no login. Your plans, progress and room live on your iPhone.",
+    a: "No. There's no sign-up and no login. Your plans, progress and room live on your device.",
   },
   {
     q: "What happens to my progress if I delete the app?",
-    a: "Because everything is stored only on your iPhone, deleting the app deletes your plans, streak, gold and room with it.",
+    a: "Because everything is stored only on your device, deleting the app deletes your plans, streak, gold and room with it.",
   },
   {
     q: "How do I unlock the secret study buddy?",
@@ -47,7 +51,11 @@ const faqs: { q: string; a: React.ReactNode }[] = [
         <a href={`mailto:${site.email}`} className="font-semibold text-ink underline underline-offset-2">
           {site.email}
         </a>
-        . If you&apos;re on the TestFlight beta you can also take a screenshot and use TestFlight&apos;s “Send Beta Feedback”. Telling us your iPhone model and iOS version helps.
+        . Telling us your iPhone or iPad model and iOS version helps. Enjoying it? A{" "}
+        <a href={site.ctaUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-ink underline underline-offset-2">
+          rating or review on the App Store
+        </a>{" "}
+        really helps.
       </>
     ),
   },

@@ -24,7 +24,9 @@ export function Footer() {
         </nav>
       </div>
       <div className="mx-auto max-w-6xl px-4 pb-8 text-xs text-ink-soft sm:px-6">
-        © {site.copyrightYear} {site.publisher}. Apple, iPhone and TestFlight are trademarks of Apple Inc.
+        © {site.copyrightYear} {site.publisher}. {site.ctaKind === "appstore"
+          ? "Apple, the Apple logo, iPhone, iPad and App Store are trademarks of Apple Inc., registered in the U.S. and other countries."
+          : "Apple, iPhone and TestFlight are trademarks of Apple Inc."}
       </div>
     </footer>
   );
